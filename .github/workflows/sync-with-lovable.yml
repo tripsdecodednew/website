@@ -1,0 +1,78 @@
+# Keeps this repository (tripsdecodednew/website) and the Lovable-linked
+# repository (tripsdecoded/tripsdecoded) on the same commit, in both directions.
+#
+# - Changes made in Lovable land in tripsdecoded/tripsdecoded; this workflow
+#   copies them here every 15 minutes (or when run by hand).
+# - Changes pushed here are copied to tripsdecoded/tripsdecoded, so Lovable
+#   picks them up.
+# - Only fast-forward updates are made. If both sides changed at the same
+#   time, the run stops with an error and nothing is overwritten.
+#
+# Needs a repository secret named SOURCE_REPO_TOKEN: a GitHub fine-grained
+# token with access to tripsdecoded/tripsdecoded only, and
+# "Contents: Read and write" + "Workflows: Read and write" permissions.
+
+name: Sync with Lovable repo
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-with-lovable
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # The same file ends up in the Lovable repo too; only run it here.
+    if: github.repository == 'tripsdecodednew/website'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync both repositories
+        env:
+          TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
+          SOURCE: tripsdecoded/tripsdecoded
+          BRANCH: main
+        run: |
+          set -euo pipefail
+          if [ -z "${TOKEN:-}" ]; then
+            echo "::error::The SOURCE_REPO_TOKEN secret is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+          git config user.name "tripsdecoded-sync"
+          git config user.email "tripsdecoded-sync@users.noreply.github.com"
+          git remote add source "https://x-access-token:${TOKEN}@github.com/${SOURCE}.git"
+          git fetch --no-tags source "$BRANCH"
+          git fetch --no-tags origin "$BRANCH"
+
+          S=$(git rev-parse "source/$BRANCH")
+          O=$(git rev-parse "origin/$BRANCH")
+
+          if [ "$S" = "$O" ]; then
+            echo "Already in sync at $S."
+          elif ! git merge-base "$S" "$O" >/dev/null 2>&1; then
+            # First run: this repo only holds this workflow file. Bring the
+            # Lovable code in on a side branch; main is joined to it by hand once.
+            echo "First run: copying the Lovable code to the 'lovable-import' branch."
+            git push origin "$S:refs/heads/lovable-import"
+          elif git merge-base --is-ancestor "$O" "$S"; then
+            echo "Lovable repo is ahead: updating this repo to $S."
+            git push origin "$S:refs/heads/$BRANCH"
+          elif git merge-base --is-ancestor "$S" "$O"; then
+            echo "This repo is ahead: updating the Lovable repo to $O."
+            git push source "$O:refs/heads/$BRANCH"
+          else
+            echo "::error::Both repositories changed at the same time, so nothing was copied. Ask Claude to combine the changes."
+            exit 1
+          fi
