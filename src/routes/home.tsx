@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import { Menu, X, ArrowUpRight, Plane, ScrollText, MapPin } from "lucide-react";
+import { Menu, X, ArrowUpRight, Plane, ScrollText, MapPin, MessageCircle } from "lucide-react";
 
 import { Link } from "@tanstack/react-router";
 import { articles } from "@/lib/articles";
@@ -11,6 +11,8 @@ import brandLogo from "@/assets/trips-decoded-logo.png";
 import { TravelJournal } from '@/components/TravelJournal';
 
 const INSTAGRAM = "https://www.instagram.com/tripsdecoded/";
+// WhatsApp click-to-chat: number in international format, digits only.
+const WHATSAPP = `https://wa.me/97433596461?text=${encodeURIComponent("Hi Pablo, I found you through Trips Decoded and I'd like to talk about a collaboration.")}`;
 
 // Instagram links open in a new tab. When a browser or embedded preview blocks
 // popups, the same click falls back to opening the profile in this tab, so a
@@ -391,14 +393,16 @@ function Collaborate() {
             ))}
           </ul>
         </div>
-        {/* No delivery destination is configured, so the inquiry form is
-            intentionally replaced by a direct Instagram message CTA. */}
+        {/* Contact is by WhatsApp or Instagram message; there is no inquiry form. */}
         <aside className="h-fit rounded-2xl border border-border bg-card p-8 shadow-card lg:sticky lg:top-28">
           <h3 className="text-3xl leading-snug">Discuss a collaboration</h3>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            For collaboration inquiries, send me a message on Instagram.
+            For collaboration inquiries, send me a message on WhatsApp or Instagram.
           </p>
-          <InstagramLink className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-cobalt">
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-cobalt">
+            <MessageCircle className="h-4 w-4" /> Message me on WhatsApp
+          </a>
+          <InstagramLink className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/25 px-6 py-3.5 text-sm font-medium transition-colors hover:border-cobalt hover:text-cobalt">
             Message me on Instagram <ArrowUpRight className="h-4 w-4" />
           </InstagramLink>
         </aside>
@@ -439,6 +443,11 @@ function Footer() {
         <InstagramLink className="text-cobalt hover:underline">
           Trips Decoded on Instagram
         </InstagramLink>
+        <p className="mt-2">
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-cobalt hover:underline">
+            Message me on WhatsApp
+          </a>
+        </p>
         <p className="mt-2 text-muted-foreground">
           © {new Date().getFullYear()} Trips Decoded
         </p>
