@@ -38,6 +38,17 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check the key (shows no secret)
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
+        run: |
+          echo "Key length: ${#TOKEN} characters; starts with: ${TOKEN:0:11}"
+          echo "Key belongs to account:"
+          curl -s -H "Authorization: Bearer $TOKEN" https://api.github.com/user | grep -E '"(login|message)"' || true
+          echo "Access to tripsdecoded/tripsdecoded (HTTP status):"
+          curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: Bearer $TOKEN" https://api.github.com/repos/tripsdecoded/tripsdecoded
+
       - name: Sync both repositories
         env:
           TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
