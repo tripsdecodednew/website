@@ -243,6 +243,10 @@
   {
    "code": "TR",
    "status": "visited"
+  },
+  {
+   "code": "SN",
+   "status": "visited"
   }
  ],
  "trips": []
