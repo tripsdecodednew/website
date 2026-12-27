@@ -5,10 +5,10 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const html = readFileSync('dist/index.html', 'utf8');
 const src = readFileSync('src/lib/articles.ts', 'utf8');
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const re = /slug:\s*'([^']+)'[\s\S]*?title:\s*(['"`])([\s\S]*?)\2[\s\S]*?dek:\s*(['"`])([\s\S]*?)\4/g;
+const re = /slug:\s*(['"])([^'"]+)\1[\s\S]*?title:\s*(['"`])([\s\S]*?)\3[\s\S]*?dek:\s*(['"`])([\s\S]*?)\5/g;
 let m, n = 0;
 while ((m = re.exec(src))) {
-  const [, slug, , title, , dek] = m;
+  const [, , slug, , title, , dek] = m;
   const t = esc(`${title} | Trips Decoded`), d = esc(dek);
   const page = html
     .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)

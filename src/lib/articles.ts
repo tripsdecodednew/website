@@ -1,4 +1,5 @@
 import ammanCover from '@/assets/article-amman.jpg';
+import comunaCover from '@/assets/article-comuna13-mural.jpg';
 import dakarCover from '@/assets/article-dakar.jpg';
 import dakarCorniche from '@/assets/article-dakar-corniche.jpg';
 import dakarThieb from '@/assets/article-dakar-thieb.jpg';
@@ -23,6 +24,50 @@ export type Article = {
 const WP = 'https://beandlifemagazine.com/wp-content/uploads/2026/04/';
 
 export const articles: Article[] = [
+  {
+    slug: "comuna-13-medellin-the-hillside-that-rewrote-its-own-story",
+    title: "Comuna 13, Medellín: the hillside that rewrote its own story",
+    dek: "Growing up, Comuna 13 was a name you heard on the news, never a place you went. In August I rode its escalators, walked its murals and realised the real story isn’t the transformation. It’s how long it took, and who kept it going.",
+    publication: "Trips Decoded",
+    date: "December 2026",
+    authors: "Pablo",
+    cover: comunaCover,
+    body: [
+      {"type": "p", "text": "Some places you visit. Others you’ve been carrying around for years."},
+      {"type": "p", "text": "Comuna 13 was the second kind. Growing up, it was shorthand for everything people feared about Medellín: militias, checkpoints, a hillside the police couldn’t enter. I only knew it from the news, and the news was never good."},
+      {"type": "p", "text": "In August 2026 I finally went. I expected a neighbourhood trying hard to look safe for tourists."},
+      {"type": "p", "text": "I found something else. A neighbourhood that had decided, collectively and stubbornly, to become something new, and had been working at it for more than twenty years."},
+      {"type": "h2", "text": "The history you walk on top of"},
+      {"type": "p", "text": "Comuna 13 climbs the western slopes of Medellín, above the San Javier metro station. Its geography made it valuable: steep, dense and close to a road out of the city. By the early 2000s, urban militias linked to the FARC and the ELN, along with a local group called the Comandos Armados del Pueblo (CAP), controlled much of it, and paramilitaries were fighting them for it."},
+      {"type": "p", "text": "Then came Operación Orión. On 16 October 2002, roughly 1,500 soldiers and police entered the comuna, backed by helicopters, according to El Colombiano’s special report. Officially, it was a military victory. Residents and human rights groups remember something darker: mass detentions, civilians killed in the crossfire, and paramilitaries of the Bloque Cacique Nutibara guiding troops and taking over once they left. One researcher quoted in that report counts more than 100 forced disappearances in the three months that followed."},
+      {"type": "p", "text": "Many of the disappeared, families have long said, ended up under La Escombrera, a rubble dump at the top of the hill. For two decades a group of mothers and wives, Mujeres Caminando por la Verdad, insisted the bodies were there. Their slogan is Las cuchas tienen razón: \"the old ladies were right\" (cucha is Medellín slang for mum or older woman)."},
+      {"type": "p", "text": "In 2024, Colombia’s transitional justice court, the JEP, began excavating. By September 2025 it had recovered seven bodies and identified four, according to Radio Nacional. At that point, the court said the search would continue."},
+      {"type": "p", "text": "That’s the ground under the murals. Keep it in mind as you climb."},
+      {"type": "h2", "text": "Escalators, cable cars and the long game"},
+      {"type": "p", "text": "Here’s what surprised me most. The change didn’t come from one big gesture. It came from small, deliberate bets, stacked over years."},
+      {"type": "p", "text": "In 2008, Metrocable Line J opened, a cable car linking the hillside neighbourhoods to San Javier metro station (Metro de Medellín). In December 2011, the city switched on outdoor escalators in Las Independencias: six double sections that replaced roughly 350 concrete steps residents used to climb every day, at a cost of about 10,000 million pesos, according to Semana. For older people and anyone with a disability, the hill had been a wall. Now it had a door."},
+      {"type": "p", "text": "Medellín’s planners called this urbanismo social, social urbanism: putting the best public infrastructure in the places that had been left out. In 2013 the city was named City of the Year in a competition run by The Wall Street Journal and Citi, with the Urban Land Institute judging (Citi)."},
+      {"type": "p", "text": "But concrete and cables were only half of it. The other half was painted by the people who lived there."},
+      {"type": "p", "text": "The hip-hop collective behind Casa Kolacho, a cultural centre named after a young rapper killed in 2009, started the Graffitour in 2011. Their idea was to train local young people to guide visitors through the murals and tell the comuna’s history in their own words. One of its members, the rapper Alien 13, put the mission simply in an interview with El Español: \"Nosotros reclutamos para hacer el arte, no la guerra\". We recruit for art, not for war."},
+      {"type": "h2", "text": "A social laboratory on a hillside"},
+      {"type": "p", "text": "The numbers today are hard to believe for a place that was once off-limits. In 2025, the escalators received close to 2 million visitors, about half of them foreign, according to city figures reported by El Colombiano. More than 12,000 residents use them to get home."},
+      {"type": "p", "text": "What makes Comuna 13 a laboratory, for me, is that you can see the results of each experiment from the street. A mural replaces a wall that used to carry bullet holes. A teenager who might have been recruited by a gang is now a guide, a rapper or a breakdancer performing for tips. Families sell salpicón and mango ice lollies from their front doors, money that stays in the neighbourhood."},
+      {"type": "p", "text": "It isn’t a fairy tale, and the locals don’t sell it as one. Tourism brings crowds, rising prices and the risk of turning memory into a backdrop for selfies. A 2021 Noticias Caracol report on the Graffitour said it plainly: the tour doesn’t solve poverty or insecurity, but it gives some young people an alternative. That honesty is part of what makes the place work."},
+      {"type": "strong", "text": "Resilience here isn’t a slogan. It’s a twenty-year habit."},
+      {"type": "h2", "text": "What it felt like to finally be there"},
+      {"type": "p", "text": "We took a taxi to the foot of the hill, though I’d still recommend the metro, and went up the escalators."},
+      {"type": "p", "text": "Our guide, Felipe, grew up in Comuna 13. He told us he had watched it become what it is today."},
+      {"type": "p", "text": "The mural that stopped me depicted the sorrow of the families during the military operation."},
+      {"type": "p", "text": "Then there was the paleta de mango biche con sal: an ice lolly made from green, unripe mango, eaten with salt. Sour, salty, cold. Exactly what a hill like this calls for."},
+      {"type": "p", "text": "I felt very safe, a world away from the place I knew from the news."},
+      {"type": "p", "text": "Mind blown is the honest description. I’d go back every time I’m in Medellín."},
+      {"type": "h2", "text": "What you can do as a visitor"},
+      {"type": "facts", "items": [["Book a guide who lives there", "Your money and your questions go to the people who lived the story."], ["Buy from the doorways", "Snacks, prints and coffee from local families keep the benefit on the hill."], ["Listen before you photograph", "Some murals mark the dead and the disappeared. Ask what you’re looking at."], ["Tip the artists and dancers", "Performance is a job here, not decoration."]]},
+      {"type": "strong", "text": "The escalators carried people up the hill. The people carried everything else."},
+      {"type": "h2", "text": "Practical guide"},
+      {"type": "facts", "items": [["Getting there", "Fly into José María Córdova airport (Rionegro), about an hour from the city. Comuna 13 sits above San Javier station on Metro Line B."], ["Documents", "Citizens of more than 90 countries need no tourist visa and usually get a 90-day stay. Fill in Migración Colombia’s online Check-Mig form before you fly (Colombia Travel). Rules change, so check before you go."], ["Money and language", "Colombian pesos (COP). Spanish. Carry small notes for snacks, tips and street art."], ["Getting around", "Metro to San Javier, then bus 221i or 225i, a short taxi, or Metrocable Line J (Medellín Travel). The escalators are in Las Independencias."], ["Eat", "Paleta de mango biche con sal, a green mango ice lolly with salt."], ["The Graffitour", "Go with a local guide, ideally in the morning before the crowds. We went with Granadac13."], ["Recommendation", "Comuna 13 in half a day. Metro up, escalators and murals with a local guide, lunch on the hill, and an hour to sit and take it in."]]},
+    ],
+  },
   {
     slug: 'dakar-the-surf-city-that-had-to-clean-its-own-waves',
     title: 'Dakar: the surf city that had to clean its own waves',
