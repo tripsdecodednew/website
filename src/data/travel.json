@@ -1,0 +1,249 @@
+{
+ "places": [
+  {
+   "code": "US",
+   "status": "visited"
+  },
+  {
+   "code": "MX",
+   "status": "visited"
+  },
+  {
+   "code": "GT",
+   "status": "visited"
+  },
+  {
+   "code": "CU",
+   "status": "visited"
+  },
+  {
+   "code": "PA",
+   "status": "visited"
+  },
+  {
+   "code": "CO",
+   "status": "visited"
+  },
+  {
+   "code": "EC",
+   "status": "visited"
+  },
+  {
+   "code": "BR",
+   "status": "visited"
+  },
+  {
+   "code": "AR",
+   "status": "visited"
+  },
+  {
+   "code": "IE",
+   "status": "visited"
+  },
+  {
+   "code": "GB",
+   "status": "visited"
+  },
+  {
+   "code": "IS",
+   "status": "visited"
+  },
+  {
+   "code": "NO",
+   "status": "visited"
+  },
+  {
+   "code": "SE",
+   "status": "visited"
+  },
+  {
+   "code": "FI",
+   "status": "visited"
+  },
+  {
+   "code": "DK",
+   "status": "visited"
+  },
+  {
+   "code": "EE",
+   "status": "visited"
+  },
+  {
+   "code": "DE",
+   "status": "visited"
+  },
+  {
+   "code": "CZ",
+   "status": "visited"
+  },
+  {
+   "code": "SK",
+   "status": "visited"
+  },
+  {
+   "code": "HU",
+   "status": "visited"
+  },
+  {
+   "code": "AT",
+   "status": "visited"
+  },
+  {
+   "code": "SI",
+   "status": "visited"
+  },
+  {
+   "code": "HR",
+   "status": "visited"
+  },
+  {
+   "code": "BA",
+   "status": "visited"
+  },
+  {
+   "code": "ME",
+   "status": "visited"
+  },
+  {
+   "code": "IT",
+   "status": "visited"
+  },
+  {
+   "code": "CH",
+   "status": "visited"
+  },
+  {
+   "code": "NL",
+   "status": "visited"
+  },
+  {
+   "code": "BE",
+   "status": "visited"
+  },
+  {
+   "code": "FR",
+   "status": "visited"
+  },
+  {
+   "code": "ES",
+   "status": "visited"
+  },
+  {
+   "code": "PT",
+   "status": "visited"
+  },
+  {
+   "code": "MA",
+   "status": "visited"
+  },
+  {
+   "code": "IL",
+   "status": "visited"
+  },
+  {
+   "code": "PS",
+   "status": "visited"
+  },
+  {
+   "code": "JO",
+   "status": "visited"
+  },
+  {
+   "code": "KE",
+   "status": "visited"
+  },
+  {
+   "code": "TZ",
+   "status": "visited"
+  },
+  {
+   "code": "ZM",
+   "status": "visited"
+  },
+  {
+   "code": "ZW",
+   "status": "visited"
+  },
+  {
+   "code": "BW",
+   "status": "visited"
+  },
+  {
+   "code": "NA",
+   "status": "visited"
+  },
+  {
+   "code": "ZA",
+   "status": "visited"
+  },
+  {
+   "code": "QA",
+   "status": "visited"
+  },
+  {
+   "code": "AE",
+   "status": "visited"
+  },
+  {
+   "code": "IN",
+   "status": "visited"
+  },
+  {
+   "code": "RU",
+   "status": "visited"
+  },
+  {
+   "code": "CN",
+   "status": "visited"
+  },
+  {
+   "code": "JP",
+   "status": "visited"
+  },
+  {
+   "code": "HK",
+   "status": "visited"
+  },
+  {
+   "code": "MO",
+   "status": "visited"
+  },
+  {
+   "code": "TH",
+   "status": "visited"
+  },
+  {
+   "code": "LA",
+   "status": "visited"
+  },
+  {
+   "code": "KH",
+   "status": "visited"
+  },
+  {
+   "code": "VN",
+   "status": "visited"
+  },
+  {
+   "code": "MY",
+   "status": "visited"
+  },
+  {
+   "code": "ID",
+   "status": "visited"
+  },
+  {
+   "code": "PH",
+   "status": "visited"
+  },
+  {
+   "code": "VA",
+   "status": "visited"
+  },
+  {
+   "code": "TR",
+   "status": "visited"
+  }
+ ],
+ "trips": []
+}

@@ -1,0 +1,187 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Trips Decoded design system.
+ * Warm off-white paper, deep navy type, restrained cobalt accent.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-paper: var(--paper);
+  --color-heading: var(--heading);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-cobalt: var(--cobalt);
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --shadow-card: 0 1px 2px oklch(0.25 0.06 258 / 6%), 0 18px 40px -28px oklch(0.25 0.06 258 / 30%);
+  --shadow-lift: 0 2px 4px oklch(0.25 0.06 258 / 8%), 0 28px 56px -28px oklch(0.25 0.06 258 / 34%);
+}
+
+:root {
+  --radius: 0.75rem;
+  --paper: oklch(0.973 0.011 84);
+  --paper-deep: oklch(0.945 0.016 82);
+  --ink: oklch(0.256 0.058 258);
+  --heading: oklch(0.16 0.052 258);
+  --ink-soft: oklch(0.38 0.042 258);
+  --cobalt: oklch(0.49 0.185 262);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(0.995 0.005 84);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.995 0.005 84);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: oklch(0.985 0.008 84);
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--cobalt);
+  --accent-foreground: oklch(0.985 0.008 84);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0.008 84);
+  --border: oklch(0.878 0.017 82);
+  --input: oklch(0.878 0.017 82);
+  --ring: var(--cobalt);
+  --map-visited: #2453b2;
+  --map-wishlist: #cc9745;
+  --map-unvisited: #e6e8e5;
+  --map-border: #fafaf7;
+  --map-selected: #121d36;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-cobalt);
+}
+
+@utility rule-grid {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-cobalt) 12%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-cobalt) 12%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.map-frame { height: 520px; background: var(--secondary); }
+.map-frame:fullscreen { height: 100vh; }
+.world-country { fill: var(--map-unvisited); stroke: var(--map-border); stroke-width: .6; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .15s, opacity .15s; }
+.world-country[data-status="visited"] { fill: var(--map-visited); }
+.world-country[data-status="wishlist"] { fill: var(--map-wishlist); }
+.world-country[data-dimmed="true"] { opacity: .18; }
+.world-country:hover, .world-country:focus-visible, .world-country[data-selected="true"] { stroke: var(--map-selected); stroke-width: 2; opacity: 1; outline: none; }
+.world-marker { fill: var(--map-selected); stroke: var(--background); stroke-width: 1; cursor: pointer; }
+.travel-input { width: 100%; border: 1px solid var(--border); border-radius: 6px; background: var(--background); color: var(--foreground); padding: 10px 12px; }
+.travel-input[aria-label="Search destinations"] { padding-left: 36px; }
+.travel-dialog { border: 1px solid var(--border); border-radius: 8px; background: var(--background); color: var(--foreground); padding: 28px; width: min(94vw, 520px); max-height: 90vh; overflow: auto; }
+.travel-dialog::backdrop { background: color-mix(in srgb, var(--ink) 45%, transparent); }
+.travel-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--map-unvisited); flex-shrink: 0; }
+.travel-dot[data-status="visited"] { background: var(--map-visited); }
+.travel-dot[data-status="wishlist"] { background: var(--map-wishlist); }
+@media (max-width: 640px) { .map-frame { height: 390px; } }
+
+@keyframes reveal-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
